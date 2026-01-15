@@ -52,12 +52,17 @@ AI DLCは、AI/MLプロジェクトを成功に導くための体系的なアプ
 - 🛠️ **CLIツール**: コマンドラインから仕様の作成・管理・検証
 - 📊 **進捗可視化**: プロジェクトの進行状況を一目で把握
 - 🔌 **拡張可能**: カスタムフェーズやフィールドの追加が容易
+- 🤖 **Claude Code統合**: MCP Serverで対話的に仕様を作成
+- 👥 **GitHub Copilot統合**: Copilotで仕様を自動生成・補完
+- 🔍 **既存プロジェクト解析**: コードベースから自動的に仕様を生成
+- 💬 **対話的作成**: ガイド付きの質問形式で仕様を作成
 
 ## プロジェクト構造
 
 ```
 ai-dlc-spec-kit/
 ├── README.md                  # このファイル
+├── LICENSE                    # MITライセンス
 ├── package.json               # Node.js依存関係
 ├── specs/                     # プロジェクト仕様を格納
 │   ├── define/
@@ -66,22 +71,35 @@ ai-dlc-spec-kit/
 │   ├── deployment/
 │   └── monitor-optimize/
 ├── templates/                 # 仕様テンプレート
-│   ├── define.yaml
-│   ├── data-preparation.yaml
-│   ├── model-development.yaml
-│   ├── deployment.yaml
-│   └── monitor-optimize.yaml
+│   ├── yaml/                  # YAML形式テンプレート
+│   │   ├── define.yaml
+│   │   ├── data-preparation.yaml
+│   │   ├── model-development.yaml
+│   │   ├── deployment.yaml
+│   │   └── monitor-optimize.yaml
+│   └── markdown/              # Markdown形式テンプレート（LLM最適化）
+│       └── define.md
 ├── schemas/                   # バリデーションスキーマ
+│   ├── base-schema.json
 │   ├── define-schema.json
-│   ├── data-preparation-schema.json
-│   ├── model-development-schema.json
-│   ├── deployment-schema.json
-│   └── monitor-optimize-schema.json
+│   └── ...
 ├── cli/                       # CLIツール
-│   ├── index.js
-│   └── commands/
+│   └── index.js
+├── mcp-server/                # Claude Code MCP Server
+│   ├── package.json
+│   └── index.js
+├── .github/
+│   └── copilot-instructions.md  # GitHub Copilot設定
+├── prompts/                   # 対話的作成プロンプト
+│   └── interactive-define.md
+├── docs/                      # ドキュメント
+│   ├── claude-code-integration.md
+│   ├── copilot-integration.md
+│   └── quick-start-guide.md
 └── examples/                  # サンプルプロジェクト
     └── customer-churn-prediction/
+        ├── README.md
+        └── define-specification.yaml
 ```
 
 ## インストール
@@ -96,9 +114,59 @@ npm install
 
 # CLIをグローバルにインストール（オプション）
 npm link
+
+# MCP Server（Claude Code用）のセットアップ
+cd mcp-server
+npm install
 ```
 
-## 使い方
+## 🚀 クイックスタート
+
+AI DLC Spec Kitは3つの方法で使用できます：
+
+### 1. CLI（コマンドライン）
+
+伝統的なコマンドラインツールとして使用：
+
+```bash
+ai-dlc init my-project
+cd my-project
+ai-dlc create define
+ai-dlc validate
+```
+
+[詳細なCLI使い方ガイド](#使い方)
+
+### 2. Claude Code（推奨）🤖
+
+Claude と対話しながら仕様を作成：
+
+```
+User: 新しいAI DLCプロジェクトを作成してください
+
+Claude: [ai_dlc_init ツールを使用]
+        プロジェクトを作成しました！
+        Define フェーズの仕様を対話的に作成しましょう。
+
+        まず、ビジネス目標を教えてください。
+```
+
+[Claude Code統合ガイド](docs/claude-code-integration.md)
+
+### 3. GitHub Copilot 👥
+
+Copilot で仕様を自動生成・補完：
+
+```
+@workspace Define フェーズの仕様を作成してください。
+プロジェクト名: 顧客離反予測
+```
+
+[GitHub Copilot統合ガイド](docs/copilot-integration.md)
+
+---
+
+## 使い方（CLI）
 
 ### 1. 新規プロジェクトの初期化
 
@@ -221,6 +289,51 @@ risks:
 | `ai-dlc diff <phase>` | 仕様の変更差分を表示 |
 | `ai-dlc export [--format json|yaml]` | 仕様をエクスポート |
 
+## ✨ 高度な機能
+
+### 対話的仕様作成
+
+Claude Code を使って、質問に答えながら仕様を作成：
+
+```
+User: Define フェーズの仕様を対話的に作成したいです
+
+Claude: それでは質問形式で進めます。
+
+        Q1: プロジェクト名は何ですか？
+
+User: 顧客離反予測モデル
+
+Claude: Q2: ビジネス目標を具体的に教えてください...
+```
+
+[対話的作成ガイド](prompts/interactive-define.md)
+
+### 既存プロジェクトからの仕様生成
+
+既存のコードベースから自動的に仕様を生成：
+
+```
+User: このプロジェクトを解析して仕様を作成してください
+
+Claude: [ai_dlc_analyze_project を実行]
+
+        プロジェクトを解析しました：
+        - README.md から Define 仕様を生成可能
+        - train.py から Model Development 仕様を生成可能
+        - Dockerfile から Deployment 仕様を生成可能
+
+        どのフェーズから始めますか？
+```
+
+### Markdown テンプレート
+
+LLM が理解しやすい Markdown 形式のテンプレートも提供：
+
+- `templates/markdown/define.md`
+- 説明とサンプルが充実
+- Claude Code / Copilot で使いやすい
+
 ## ベストプラクティス
 
 1. **段階的な詳細化**: 各フェーズで適切な粒度で仕様を記述
@@ -228,6 +341,43 @@ risks:
 3. **定期的なレビュー**: チーム全体で仕様をレビューし、認識を合わせる
 4. **継続的な更新**: プロジェクトの進行に伴い、仕様を最新の状態に保つ
 5. **トレーサビリティ**: フェーズ間の依存関係を明示的に記録
+6. **AIアシスタントの活用**: Claude Code や Copilot を使って効率的に作成
+
+## 📚 ドキュメント
+
+- [Claude Code 統合ガイド](docs/claude-code-integration.md) - MCP Server の設定と使い方
+- [GitHub Copilot 統合ガイド](docs/copilot-integration.md) - Copilot での仕様生成
+- [対話的仕様作成ガイド](prompts/interactive-define.md) - 質問形式での作成方法
+- [クイックスタートガイド](docs/quick-start-guide.md) - 初めての方向け
+
+## 🎯 ユースケース例
+
+### ケース1: 新規AIプロジェクトの立ち上げ
+
+```
+1. Claude Code で対話的にDefine仕様を作成
+2. ステークホルダーにレビュー
+3. Data Preparationフェーズに進む
+4. 各フェーズで検証しながら進める
+```
+
+### ケース2: 既存MLプロジェクトのドキュメント化
+
+```
+1. ai_dlc_analyze_project でプロジェクト解析
+2. 検出されたファイルから仕様を自動生成
+3. Claude と対話しながら不足情報を補完
+4. 仕様を継続的に更新
+```
+
+### ケース3: チームでの仕様レビュー
+
+```
+1. GitHub Copilot で仕様を作成
+2. Pull Request で仕様をレビュー
+3. GitHub Actions で仕様を自動検証
+4. 承認後にマージ
+```
 
 ## 貢献
 

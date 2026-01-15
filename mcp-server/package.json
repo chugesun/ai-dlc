@@ -1,0 +1,33 @@
+{
+  "name": "@ai-dlc/mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for AI DLC Spec Kit - Claude Code Integration",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "ai-dlc-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "ai",
+    "mlops",
+    "specification"
+  ],
+  "author": "AI DLC Spec Kit Contributors",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "yaml": "^2.3.4",
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1",
+    "glob": "^10.3.10"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
