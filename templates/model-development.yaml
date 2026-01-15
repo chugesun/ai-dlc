@@ -1,0 +1,323 @@
+# AI DLC - Model Development Phase Specification Template
+# このフェーズでは、モデルの選択、トレーニング、評価、チューニングを行います
+
+version: "1.0"
+phase: model-development
+created_at: ""
+updated_at: ""
+status: draft  # draft, in_progress, completed, blocked
+
+# 前フェーズからの参照
+reference:
+  define_spec: ""
+  data_preparation_spec: ""
+  dataset_version: ""
+
+# 問題タイプ
+problem_type: ""  # classification, regression, clustering, recommendation, NLP, computer_vision, time_series
+
+# ベースライン
+baseline:
+  method: ""  # simple_heuristic, random, existing_system
+  description: ""
+  metrics:
+    - name: ""
+      value: 0
+  notes: ""
+
+# モデル候補
+model_candidates:
+  - id: "MODEL001"
+    name: ""
+    type: ""  # linear_regression, random_forest, xgboost, neural_network, etc.
+    framework: ""  # scikit-learn, tensorflow, pytorch, keras
+    version: ""
+
+    # 選択理由
+    rationale:
+      strengths: []
+      weaknesses: []
+      suitability: ""
+
+    # 複雑度
+    complexity: "medium"  # low, medium, high
+    interpretability: "medium"  # low, medium, high
+
+    # 計算リソース要件
+    resource_requirements:
+      training:
+        cpu: ""
+        gpu: ""
+        memory: ""
+        estimated_time: ""
+      inference:
+        cpu: ""
+        gpu: ""
+        memory: ""
+        latency: ""
+
+# 実験管理
+experiment_tracking:
+  tool: ""  # mlflow, wandb, tensorboard, custom
+  project_name: ""
+  tracking_uri: ""
+
+  experiments:
+    - id: ""
+      name: ""
+      description: ""
+      model_id: ""
+      dataset_version: ""
+      started_at: ""
+      completed_at: ""
+      status: ""  # running, completed, failed
+
+      # ハイパーパラメータ
+      hyperparameters: {}
+
+      # メトリクス
+      metrics: {}
+
+      # アーティファクト
+      artifacts:
+        model_path: ""
+        logs_path: ""
+        plots_path: ""
+
+      # メモ
+      notes: ""
+
+# トレーニング戦略
+training_strategy:
+  # トレーニング方法
+  method: ""  # supervised, unsupervised, semi-supervised, reinforcement
+
+  # トレーニング設定
+  configuration:
+    batch_size: 0
+    epochs: 0
+    learning_rate: 0.0
+    optimizer: ""
+    loss_function: ""
+    regularization:
+      type: ""  # l1, l2, dropout, early_stopping
+      parameters: {}
+
+  # 分散トレーニング
+  distributed_training:
+    enabled: false
+    strategy: ""  # data_parallel, model_parallel
+    num_nodes: 1
+    num_gpus_per_node: 1
+
+  # 早期停止
+  early_stopping:
+    enabled: true
+    patience: 0
+    metric: ""
+    mode: "min"  # min, max
+
+# ハイパーパラメータチューニング
+hyperparameter_tuning:
+  method: ""  # grid_search, random_search, bayesian, hyperband
+  tool: ""  # optuna, ray_tune, hyperopt
+
+  # 探索空間
+  search_space: {}
+
+  # チューニング設定
+  configuration:
+    num_trials: 0
+    timeout: ""
+    metric: ""
+    direction: "maximize"  # maximize, minimize
+
+  # 最適パラメータ
+  best_parameters: {}
+  best_score: 0.0
+
+# 評価戦略
+evaluation_strategy:
+  # 評価メトリクス
+  metrics:
+    primary:
+      name: ""
+      target: 0.0
+      higher_is_better: true
+
+    secondary:
+      - name: ""
+        target: 0.0
+        higher_is_better: true
+
+  # 検証方法
+  validation_method: ""  # holdout, cross_validation, time_series_split
+
+  # クロスバリデーション
+  cross_validation:
+    enabled: false
+    folds: 5
+    strategy: ""  # k_fold, stratified_k_fold, group_k_fold
+
+  # テストデータ評価
+  test_evaluation:
+    dataset: ""
+    date: ""
+    results: {}
+
+# モデル評価結果
+evaluation_results:
+  - model_id: ""
+    experiment_id: ""
+
+    # パフォーマンスメトリクス
+    metrics:
+      accuracy: 0.0
+      precision: 0.0
+      recall: 0.0
+      f1_score: 0.0
+      auc_roc: 0.0
+      # その他のメトリクス
+      custom_metrics: {}
+
+    # クラス別パフォーマンス（分類問題）
+    per_class_metrics: []
+
+    # 混同行列
+    confusion_matrix: []
+
+    # 特徴量重要度
+    feature_importance:
+      method: ""
+      top_features: []
+
+    # モデル解釈性
+    interpretability:
+      method: ""  # shap, lime, permutation_importance
+      output_location: ""
+
+# モデル選択
+model_selection:
+  selected_model_id: ""
+  selection_criteria:
+    - criterion: ""
+      weight: 0.0
+
+  justification: ""
+
+  # トレードオフ分析
+  tradeoffs:
+    performance_vs_complexity: ""
+    accuracy_vs_interpretability: ""
+    speed_vs_accuracy: ""
+
+# モデルバージョニング
+model_versioning:
+  tool: ""  # mlflow, dvc, custom
+  registry_location: ""
+
+  versions:
+    - version: ""
+      date: ""
+      model_id: ""
+      experiment_id: ""
+      description: ""
+      model_uri: ""
+      metrics: {}
+      status: ""  # staging, production, archived
+
+# モデル検証
+model_validation:
+  # 統計的テスト
+  statistical_tests:
+    - test_name: ""
+      description: ""
+      result: ""
+      p_value: 0.0
+
+  # ビジネスルール検証
+  business_rules:
+    - rule: ""
+      validation_status: ""  # pass, fail
+      notes: ""
+
+  # エッジケーステスト
+  edge_cases:
+    - case: ""
+      expected_behavior: ""
+      actual_behavior: ""
+      status: ""  # pass, fail
+
+# バイアスと公平性
+bias_and_fairness:
+  # バイアス評価
+  bias_analysis:
+    protected_attributes: []
+    metrics:
+      - attribute: ""
+        metric: ""  # demographic_parity, equal_opportunity, equalized_odds
+        value: 0.0
+        threshold: 0.0
+        status: ""  # pass, fail
+
+  # 公平性制約
+  fairness_constraints:
+    - constraint: ""
+      enforcement_method: ""
+
+  # バイアス軽減策
+  mitigation_strategies: []
+
+# モデルドキュメント
+documentation:
+  # モデルカード
+  model_card:
+    location: ""
+    includes:
+      - model_details: true
+      - intended_use: true
+      - training_data: true
+      - evaluation_data: true
+      - metrics: true
+      - ethical_considerations: true
+      - limitations: true
+
+  # 技術仕様書
+  technical_spec:
+    location: ""
+    includes_code: true
+    includes_architecture_diagram: true
+
+# 計算コスト
+computational_cost:
+  training:
+    duration: ""
+    compute_hours: 0.0
+    estimated_cost: ""
+    resource_type: ""
+
+  inference:
+    latency_p50: ""
+    latency_p95: ""
+    latency_p99: ""
+    throughput: ""
+
+# 次のフェーズへの移行条件
+transition_criteria:
+  - "選択されたモデルが目標メトリクスを達成している"
+  - "モデルが適切にバージョン管理されている"
+  - "バイアスと公平性の評価が完了している"
+  - "モデルカードが作成されている"
+  - "ステークホルダーからの承認を得ている"
+
+# 課題とブロッカー
+issues:
+  - id: "ISSUE001"
+    description: ""
+    severity: "high"  # high, medium, low
+    status: "open"  # open, in_progress, resolved
+    assigned_to: ""
+    resolution: ""
+
+# メモ
+notes: ""

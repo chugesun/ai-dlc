@@ -1,0 +1,418 @@
+# AI DLC - Monitor & Optimize Phase Specification Template
+# このフェーズでは、本番環境のモデルを監視し、継続的に最適化します
+
+version: "1.0"
+phase: monitor-optimize
+created_at: ""
+updated_at: ""
+status: active  # active, paused, archived
+
+# 前フェーズからの参照
+reference:
+  define_spec: ""
+  data_preparation_spec: ""
+  model_development_spec: ""
+  deployment_spec: ""
+  deployed_model_version: ""
+
+# 監視戦略
+monitoring_strategy:
+  overview: ""
+  monitoring_frequency: ""  # real-time, hourly, daily, weekly
+  responsible_team: ""
+
+# パフォーマンス監視
+performance_monitoring:
+  # モデルメトリクス
+  model_metrics:
+    - name: ""
+      current_value: 0.0
+      baseline_value: 0.0
+      threshold: 0.0
+      trend: ""  # improving, stable, degrading
+      last_checked: ""
+
+      # アラート設定
+      alert:
+        enabled: true
+        condition: ""
+        severity: ""  # critical, warning, info
+
+  # ビジネスメトリクス
+  business_metrics:
+    - name: ""
+      current_value: 0.0
+      target_value: 0.0
+      unit: ""
+      trend: ""
+      last_checked: ""
+
+  # システムメトリクス
+  system_metrics:
+    latency:
+      p50: ""
+      p95: ""
+      p99: ""
+      status: ""  # healthy, degraded, critical
+
+    throughput:
+      current: ""
+      average: ""
+      peak: ""
+
+    error_rate:
+      current: 0.0
+      threshold: 0.0
+      status: ""
+
+    resource_utilization:
+      cpu: ""
+      memory: ""
+      gpu: ""
+      storage: ""
+
+# データドリフト検出
+data_drift:
+  # ドリフト検出設定
+  detection:
+    enabled: true
+    method: ""  # kolmogorov_smirnov, chi_square, psi, wasserstein
+    frequency: "daily"
+
+    # 特徴量ドリフト
+    feature_drift:
+      - feature_name: ""
+        drift_score: 0.0
+        threshold: 0.0
+        status: ""  # no_drift, warning, drift_detected
+        detection_date: ""
+        statistical_test: ""
+        p_value: 0.0
+
+    # ターゲットドリフト
+    target_drift:
+      drift_score: 0.0
+      threshold: 0.0
+      status: ""
+      detection_date: ""
+
+  # ドリフト対応
+  drift_response:
+    - trigger: ""
+      action: ""  # alert, retrain, update_threshold
+      responsible: ""
+      implementation_date: ""
+
+# モデルドリフト検出
+model_drift:
+  # 予測ドリフト
+  prediction_drift:
+    method: ""
+    current_distribution: {}
+    baseline_distribution: {}
+    drift_score: 0.0
+    threshold: 0.0
+    status: ""
+
+  # パフォーマンスドリフト
+  performance_drift:
+    baseline_metrics: {}
+    current_metrics: {}
+    degradation_percentage: 0.0
+    threshold: 0.0
+    status: ""
+
+  # コンセプトドリフト
+  concept_drift:
+    detection_method: ""
+    drift_type: ""  # sudden, gradual, incremental, recurring
+    detection_date: ""
+    severity: ""
+
+# モデル再トレーニング
+retraining:
+  # 再トレーニング戦略
+  strategy:
+    type: ""  # scheduled, triggered, continuous
+    description: ""
+
+  # トリガー条件
+  triggers:
+    - condition: ""
+      threshold: ""
+      priority: ""  # high, medium, low
+
+  # スケジュール
+  schedule:
+    frequency: ""  # weekly, monthly, quarterly
+    next_scheduled: ""
+    last_retrain: ""
+
+  # 再トレーニング履歴
+  history:
+    - date: ""
+      trigger: ""
+      previous_model_version: ""
+      new_model_version: ""
+      improvement: {}
+      deployed: false
+      notes: ""
+
+# A/Bテスト結果
+ab_test_results:
+  - test_id: ""
+    start_date: ""
+    end_date: ""
+    status: ""  # running, completed, terminated
+
+    variants:
+      - name: "control"
+        model_version: ""
+        traffic_percentage: 50
+        metrics: {}
+
+      - name: "treatment"
+        model_version: ""
+        traffic_percentage: 50
+        metrics: {}
+
+    # 統計的有意性
+    statistical_significance:
+      metric: ""
+      p_value: 0.0
+      confidence_level: "95%"
+      significant: false
+
+    # 意思決定
+    decision: ""  # rollout_treatment, keep_control, run_longer
+    rationale: ""
+
+# フィードバックループ
+feedback_loop:
+  # ユーザーフィードバック
+  user_feedback:
+    collection_method: ""
+    feedback_count: 0
+
+    # フィードバック分類
+    classification:
+      positive: 0
+      negative: 0
+      neutral: 0
+
+    # 主要なフィードバック
+    key_insights: []
+
+  # 人間によるレビュー
+  human_review:
+    enabled: false
+    sampling_rate: 0.0
+    review_process: ""
+
+    # レビュー結果
+    results:
+      total_reviewed: 0
+      correct_predictions: 0
+      incorrect_predictions: 0
+      accuracy: 0.0
+
+  # Ground Truth収集
+  ground_truth:
+    collection_enabled: false
+    source: ""
+    delay: ""  # Time to get actual labels
+    usage: ""  # For retraining, validation
+
+# インシデント管理
+incident_management:
+  incidents:
+    - id: "INC001"
+      title: ""
+      severity: ""  # critical, high, medium, low
+      status: ""  # open, investigating, resolved, closed
+      detected_at: ""
+      resolved_at: ""
+
+      # 詳細
+      description: ""
+      impact: ""
+      root_cause: ""
+
+      # 対応
+      response_actions: []
+      resolution: ""
+
+      # 担当者
+      assigned_to: ""
+      stakeholders_notified: []
+
+      # 事後対応
+      post_mortem_location: ""
+      lessons_learned: []
+      preventive_actions: []
+
+# パフォーマンス最適化
+optimization:
+  # 最適化施策
+  initiatives:
+    - id: "OPT001"
+      title: ""
+      description: ""
+      category: ""  # model, infrastructure, data, feature
+
+      # 現状と目標
+      current_state: ""
+      target_state: ""
+
+      # 影響
+      expected_impact:
+        metric: ""
+        improvement: ""
+
+      # 実装
+      status: ""  # planned, in_progress, completed, cancelled
+      priority: ""
+      assigned_to: ""
+      timeline: ""
+
+      # 結果
+      actual_impact: ""
+      lessons_learned: []
+
+  # モデル最適化
+  model_optimization:
+    - technique: ""  # quantization, pruning, distillation
+      description: ""
+      status: ""
+      results:
+        size_reduction: ""
+        latency_improvement: ""
+        accuracy_impact: ""
+
+  # インフラ最適化
+  infrastructure_optimization:
+    - initiative: ""
+      cost_savings: ""
+      performance_impact: ""
+      status: ""
+
+# コスト分析
+cost_analysis:
+  # 現在のコスト
+  current_costs:
+    monthly_total: ""
+    breakdown:
+      compute: ""
+      storage: ""
+      networking: ""
+      monitoring: ""
+      data_transfer: ""
+
+  # コスト推移
+  cost_trend:
+    - month: ""
+      total: ""
+      notes: ""
+
+  # コスト効率
+  cost_efficiency:
+    cost_per_prediction: ""
+    cost_per_user: ""
+    roi: ""
+
+# モデルガバナンス
+model_governance:
+  # コンプライアンス
+  compliance:
+    - framework: ""
+      status: ""  # compliant, non_compliant, under_review
+      last_audit: ""
+      next_audit: ""
+      findings: []
+
+  # モデル承認
+  approvals:
+    - version: ""
+      approval_date: ""
+      approved_by: ""
+      valid_until: ""
+      conditions: []
+
+  # 監査ログ
+  audit_trail:
+    - timestamp: ""
+      action: ""
+      user: ""
+      details: ""
+
+# ドキュメント更新
+documentation_updates:
+  - date: ""
+    section: ""
+    change: ""
+    updated_by: ""
+
+# レポーティング
+reporting:
+  # 定期レポート
+  scheduled_reports:
+    - name: ""
+      frequency: ""  # daily, weekly, monthly
+      recipients: []
+      template: ""
+      last_sent: ""
+
+  # ダッシュボード
+  dashboards:
+    - name: ""
+      url: ""
+      description: ""
+      metrics: []
+      viewers: []
+
+# ステークホルダーコミュニケーション
+stakeholder_communication:
+  - date: ""
+    audience: ""
+    topic: ""
+    key_points: []
+    action_items: []
+
+# 改善提案
+improvement_proposals:
+  - id: "PROP001"
+    title: ""
+    description: ""
+    rationale: ""
+    estimated_impact: ""
+    estimated_effort: ""
+    status: ""  # proposed, approved, rejected, implemented
+    proposed_by: ""
+    decision_maker: ""
+
+# 次の評価サイクル
+next_review:
+  scheduled_date: ""
+  focus_areas: []
+  participants: []
+
+# メトリクスサマリー
+metrics_summary:
+  period: ""
+  model_health: ""  # healthy, degraded, critical
+  business_impact: ""
+  key_achievements: []
+  areas_for_improvement: []
+
+# アクションアイテム
+action_items:
+  - id: "ACTION001"
+    description: ""
+    priority: ""  # high, medium, low
+    assigned_to: ""
+    due_date: ""
+    status: ""  # pending, in_progress, completed
+    completion_date: ""
+
+# メモ
+notes: ""

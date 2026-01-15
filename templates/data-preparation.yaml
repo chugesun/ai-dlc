@@ -1,0 +1,253 @@
+# AI DLC - Data Preparation Phase Specification Template
+# このフェーズでは、データの収集、クリーニング、前処理、特徴量エンジニアリングを行います
+
+version: "1.0"
+phase: data-preparation
+created_at: ""
+updated_at: ""
+status: draft  # draft, in_progress, completed, blocked
+
+# 前フェーズからの参照
+reference:
+  define_spec: ""  # Path to define phase spec
+  use_case_ids: []
+
+# データソース
+data_sources:
+  - id: "DS001"
+    name: ""
+    type: "database"  # database, file, api, streaming, external
+    description: ""
+    location: ""
+    access_method: ""
+    credentials_location: ""  # e.g., AWS Secrets Manager, Vault
+
+    # データ特性
+    characteristics:
+      volume: ""  # e.g., "10GB", "1M records"
+      velocity: ""  # e.g., "batch", "real-time", "daily updates"
+      variety: ""  # e.g., "structured", "semi-structured", "unstructured"
+      update_frequency: ""
+
+    # データ品質評価
+    quality_assessment:
+      completeness: ""  # percentage
+      accuracy: ""
+      consistency: ""
+      timeliness: ""
+      issues: []
+      quality_score: 0  # 0-100
+
+    # サンプリング戦略
+    sampling:
+      method: ""  # random, stratified, systematic
+      size: ""
+      rationale: ""
+
+# データスキーマ定義
+data_schema:
+  - name: ""
+    type: ""  # int, float, string, boolean, datetime, categorical
+    description: ""
+    nullable: false
+    constraints:
+      - ""
+    source_field: ""
+    transformation: ""
+
+# データ収集計画
+collection_plan:
+  strategy: ""
+  timeline:
+    start_date: ""
+    end_date: ""
+  responsible: ""
+
+  # データ収集パイプライン
+  pipeline:
+    - step: ""
+      description: ""
+      tool: ""
+      frequency: ""
+      validation: []
+
+# データクリーニング戦略
+cleaning_strategy:
+  # 欠損値処理
+  missing_values:
+    - column: ""
+      missing_rate: ""
+      handling_method: ""  # drop, impute_mean, impute_median, forward_fill, etc.
+      rationale: ""
+
+  # 異常値処理
+  outliers:
+    - column: ""
+      detection_method: ""  # IQR, z-score, isolation_forest
+      threshold: ""
+      handling_method: ""  # remove, cap, transform
+      rationale: ""
+
+  # 重複データ処理
+  duplicates:
+    identification_keys: []
+    handling_method: ""  # keep_first, keep_last, remove_all
+    expected_reduction: ""
+
+  # データ型変換
+  type_conversions:
+    - column: ""
+      from_type: ""
+      to_type: ""
+      method: ""
+
+# 特徴量エンジニアリング
+feature_engineering:
+  # 新規特徴量
+  new_features:
+    - name: ""
+      description: ""
+      formula: ""
+      source_columns: []
+      rationale: ""
+      expected_impact: ""
+
+  # 特徴量変換
+  transformations:
+    - column: ""
+      method: ""  # log, sqrt, box-cox, standardize, normalize
+      parameters: {}
+      rationale: ""
+
+  # カテゴリカルエンコーディング
+  categorical_encoding:
+    - column: ""
+      method: ""  # one-hot, label, target, frequency
+      parameters: {}
+      cardinality: ""
+
+  # 特徴量選択
+  feature_selection:
+    method: ""  # correlation, recursive_elimination, importance
+    target_features: 0
+    criteria: ""
+
+# データ分割戦略
+data_splitting:
+  strategy: ""  # train-test, train-val-test, k-fold, time-series
+
+  ratios:
+    train: 0.7
+    validation: 0.15
+    test: 0.15
+
+  method: ""  # random, stratified, temporal
+  random_seed: 42
+
+  # データリーク防止策
+  leakage_prevention:
+    - risk: ""
+      prevention_measure: ""
+
+# データバージョニング
+versioning:
+  tool: ""  # DVC, MLflow, custom
+  storage_location: ""
+  version_control_strategy: ""
+
+  versions:
+    - version: "v1.0"
+      date: ""
+      description: ""
+      dataset_hash: ""
+      location: ""
+      changes: []
+
+# データ品質検証
+quality_validation:
+  # 自動化テスト
+  automated_tests:
+    - test_name: ""
+      description: ""
+      assertion: ""
+      frequency: ""  # on_collection, daily, weekly
+
+  # データプロファイリング
+  profiling:
+    tool: ""  # pandas-profiling, great_expectations
+    frequency: ""
+    output_location: ""
+
+  # 統計的検証
+  statistical_checks:
+    - metric: ""
+      expected_range: ""
+      actual_value: ""
+      status: ""  # pass, fail, warning
+
+# データセキュリティとプライバシー
+security:
+  # 個人情報保護
+  pii_handling:
+    - column: ""
+      pii_type: ""  # name, email, phone, address, etc.
+      protection_method: ""  # mask, encrypt, pseudonymize, remove
+      tool: ""
+
+  # アクセス制御
+  access_control:
+    storage_location: ""
+    access_level: ""  # public, internal, confidential, restricted
+    authorized_users: []
+    audit_logging: true
+
+  # 暗号化
+  encryption:
+    at_rest: false
+    in_transit: true
+    method: ""
+
+# データ文書化
+documentation:
+  data_dictionary_location: ""
+  lineage_diagram: ""
+
+  # データカタログ
+  catalog_entry:
+    title: ""
+    description: ""
+    tags: []
+    owner: ""
+    last_updated: ""
+
+# パフォーマンスメトリクス
+performance:
+  data_processing_time: ""
+  data_quality_score: 0
+  feature_count:
+    original: 0
+    engineered: 0
+    selected: 0
+  dataset_size:
+    raw: ""
+    processed: ""
+
+# 次のフェーズへの移行条件
+transition_criteria:
+  - "データ品質スコアが閾値を超えている"
+  - "すべての特徴量が適切に処理されている"
+  - "データセットがバージョン管理されている"
+  - "データ品質レポートが承認されている"
+  - "train/val/testデータセットが準備完了"
+
+# 課題とブロッカー
+issues:
+  - id: "ISSUE001"
+    description: ""
+    severity: "high"  # high, medium, low
+    status: "open"  # open, in_progress, resolved
+    assigned_to: ""
+    resolution: ""
+
+# メモ
+notes: ""

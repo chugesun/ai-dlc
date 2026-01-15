@@ -1,0 +1,168 @@
+# AI DLC - Define Phase Specification Template
+# このフェーズでは、ビジネス目標、ユースケース、成功指標を定義します
+
+version: "1.0"
+phase: define
+created_at: ""
+updated_at: ""
+status: draft  # draft, in_review, approved, archived
+
+# プロジェクト基本情報
+project:
+  name: ""
+  description: ""
+  business_objective: ""
+  domain: ""  # e.g., healthcare, finance, retail, manufacturing
+
+  # ステークホルダー
+  stakeholders:
+    - role: "Business Owner"
+      name: ""
+      contact: ""
+      responsibilities: ""
+    - role: "Data Scientist"
+      name: ""
+      contact: ""
+      responsibilities: ""
+    - role: "ML Engineer"
+      name: ""
+      contact: ""
+      responsibilities: ""
+
+# ユースケース定義
+use_cases:
+  - id: "UC001"
+    title: ""
+    description: ""
+    priority: "high"  # high, medium, low
+    actors:
+      - ""
+    preconditions:
+      - ""
+    expected_outcomes:
+      - ""
+    acceptance_criteria:
+      - ""
+
+# 成功指標
+success_metrics:
+  # ビジネスメトリクス
+  business_metrics:
+    - name: ""
+      type: "business"
+      target: ""
+      measurement_method: ""
+      baseline: ""
+      target_date: ""
+
+  # 技術メトリクス
+  technical_metrics:
+    - name: ""
+      type: "technical"
+      target: ""
+      measurement_method: ""
+      baseline: ""
+
+# 問題定義
+problem_statement:
+  current_situation: ""
+  problem: ""
+  impact: ""
+  proposed_solution: ""
+  expected_benefits:
+    - ""
+
+# 制約条件
+constraints:
+  budget:
+    amount: ""
+    currency: "JPY"
+    breakdown:
+      - item: ""
+        cost: ""
+
+  timeline:
+    start_date: ""
+    target_completion: ""
+    milestones:
+      - name: ""
+        date: ""
+        deliverables: []
+
+  regulatory:
+    - requirement: ""
+      description: ""
+      compliance_actions: []
+
+  technical:
+    - constraint: ""
+      description: ""
+      workaround: ""
+
+# リスクとその対策
+risks:
+  - id: "RISK001"
+    category: "data"  # data, technical, business, regulatory, resource
+    description: ""
+    probability: "medium"  # high, medium, low
+    impact: "high"  # high, medium, low
+    risk_score: 0  # probability × impact (1-9)
+    mitigation_strategy: ""
+    contingency_plan: ""
+    owner: ""
+
+# データ可用性の初期評価
+data_availability:
+  existing_data:
+    - source: ""
+      description: ""
+      volume: ""
+      quality_assessment: ""
+      accessibility: ""  # immediate, needs_permission, not_available
+
+  required_data:
+    - type: ""
+      description: ""
+      source: ""
+      availability: ""
+      acquisition_plan: ""
+
+# 倫理的考慮事項
+ethical_considerations:
+  fairness:
+    description: ""
+    concerns: []
+    mitigation: []
+
+  privacy:
+    description: ""
+    concerns: []
+    compliance_requirements: []
+
+  transparency:
+    explainability_required: true
+    explanation: ""
+
+# 承認とサインオフ
+approvals:
+  - role: ""
+    name: ""
+    date: ""
+    status: ""  # pending, approved, rejected
+    comments: ""
+
+# 次のフェーズへの移行条件
+transition_criteria:
+  - "すべてのステークホルダーから承認を得る"
+  - "成功指標が明確に定義されている"
+  - "データ可用性の初期評価が完了している"
+  - "予算とタイムラインが承認されている"
+
+# メモと追加情報
+notes: ""
+
+# 関連ドキュメント
+related_documents:
+  - title: ""
+    url: ""
+    type: ""  # proposal, research, requirement

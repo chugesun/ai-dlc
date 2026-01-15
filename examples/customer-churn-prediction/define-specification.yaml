@@ -1,0 +1,457 @@
+# AI DLC - Define Phase Specification
+# プロジェクト: 顧客離反予測モデル
+
+version: "1.0"
+phase: define
+created_at: "2026-01-15"
+updated_at: "2026-01-15"
+status: approved
+
+# プロジェクト基本情報
+project:
+  name: "顧客離反予測モデル"
+  description: "機械学習を用いて顧客の離反リスクを予測し、事前にリテンション施策を実施"
+  business_objective: "顧客維持率を15%向上させ、年間の顧客離反による損失を30%削減する"
+  domain: "SaaS/サブスクリプションビジネス"
+
+  # ステークホルダー
+  stakeholders:
+    - role: "Business Owner"
+      name: "山田太郎"
+      contact: "yamada@example.com"
+      responsibilities: "ビジネス要件定義、ROI評価、最終承認"
+
+    - role: "Data Scientist"
+      name: "佐藤花子"
+      contact: "sato@example.com"
+      responsibilities: "モデル開発、実験設計、パフォーマンス評価"
+
+    - role: "ML Engineer"
+      name: "鈴木一郎"
+      contact: "suzuki@example.com"
+      responsibilities: "MLパイプライン構築、デプロイ、運用"
+
+    - role: "Data Engineer"
+      name: "田中美咲"
+      contact: "tanaka@example.com"
+      responsibilities: "データインフラ、ETL、データ品質管理"
+
+    - role: "Product Manager"
+      name: "高橋健太"
+      contact: "takahashi@example.com"
+      responsibilities: "プロダクト統合、ユーザー体験設計"
+
+# ユースケース定義
+use_cases:
+  - id: "UC001"
+    title: "高リスク顧客の特定"
+    description: "離反リスクの高い顧客を事前に特定し、カスタマーサクセスチームがプロアクティブにアプローチ"
+    priority: "high"
+    actors:
+      - "カスタマーサクセスマネージャー"
+      - "アカウントマネージャー"
+    preconditions:
+      - "顧客の利用データが過去6ヶ月分以上蓄積されている"
+      - "顧客の基本情報（契約プラン、業種など）が登録されている"
+    expected_outcomes:
+      - "離反リスクスコア（0-100）が各顧客に付与される"
+      - "リスクレベルに応じた推奨アクションが提示される"
+      - "過去の離反パターンとの類似性が可視化される"
+    acceptance_criteria:
+      - "予測精度（AUC）が0.85以上である"
+      - "週次でスコアが更新される"
+      - "上位10%のリスク顧客の60%以上が実際に離反リスクが高い"
+
+  - id: "UC002"
+    title: "離反予測ダッシュボード"
+    description: "経営層向けに離反リスクの全体像とトレンドを可視化"
+    priority: "medium"
+    actors:
+      - "経営層"
+      - "カスタマーサクセス部門長"
+    preconditions:
+      - "UC001の予測モデルが稼働している"
+    expected_outcomes:
+      - "全顧客の離反リスク分布が可視化される"
+      - "セグメント別（プラン、業種、規模）の離反傾向が分析される"
+      - "月次での離反予測数と実績値の比較ができる"
+    acceptance_criteria:
+      - "ダッシュボードが毎日更新される"
+      - "過去12ヶ月のトレンドが表示される"
+      - "ドリルダウンで個別顧客の詳細が確認できる"
+
+  - id: "UC003"
+    title: "リテンション施策の効果測定"
+    description: "実施したリテンション施策が離反率に与えた影響を定量評価"
+    priority: "medium"
+    actors:
+      - "カスタマーサクセスマネージャー"
+      - "データアナリスト"
+    preconditions:
+      - "リテンション施策の実施履歴が記録されている"
+      - "施策対象顧客と非対象顧客のデータがある"
+    expected_outcomes:
+      - "施策別の離反率削減効果が定量化される"
+      - "ROIが高い施策が特定される"
+      - "A/Bテストの結果が自動集計される"
+    acceptance_criteria:
+      - "統計的有意性が検証されている"
+      - "施策実施後30日、60日、90日時点の効果が測定できる"
+
+# 成功指標
+success_metrics:
+  # ビジネスメトリクス
+  business_metrics:
+    - name: "顧客維持率の向上"
+      type: "business"
+      target: "現状の85%から95%に向上（+10ポイント）"
+      measurement_method: "月次の顧客維持率計算：(期初顧客数 - 離反数) / 期初顧客数"
+      baseline: "85%（過去12ヶ月平均）"
+      target_date: "2026-12-31"
+
+    - name: "離反による損失削減"
+      type: "business"
+      target: "年間1,500万円の損失を1,050万円に削減（30%削減）"
+      measurement_method: "離反顧客のLTV合計を月次集計"
+      baseline: "月間125万円の損失（年間1,500万円）"
+      target_date: "2026-12-31"
+
+    - name: "リテンション施策のROI"
+      type: "business"
+      target: "ROI 300%以上（投資1円あたり3円のリターン）"
+      measurement_method: "(防げた離反による損失 - 施策コスト) / 施策コスト"
+      baseline: "N/A（新規取り組み）"
+      target_date: "2026-06-30"
+
+    - name: "ハイリスク顧客への対応率"
+      type: "business"
+      target: "特定されたハイリスク顧客の90%以上に接触"
+      measurement_method: "接触した顧客数 / ハイリスクと判定された顧客数"
+      baseline: "50%（現在は受動的対応のみ）"
+      target_date: "2026-03-31"
+
+  # 技術メトリクス
+  technical_metrics:
+    - name: "予測精度（AUC-ROC）"
+      type: "technical"
+      target: "0.85以上"
+      measurement_method: "テストデータセットでのAUC-ROCスコア"
+      baseline: "0.65（シンプルなルールベースモデル）"
+
+    - name: "適合率（Precision at top 10%）"
+      type: "technical"
+      target: "0.60以上"
+      measurement_method: "上位10%の予測で実際に離反した割合"
+      baseline: "0.35（ランダム選択）"
+
+    - name: "予測のリードタイム"
+      type: "technical"
+      target: "離反の30日前に予測"
+      measurement_method: "予測時点から実際の離反までの日数"
+      baseline: "N/A"
+
+    - name: "モデルのレイテンシ"
+      type: "technical"
+      target: "バッチ予測で全顧客のスコアリングを1時間以内"
+      measurement_method: "予測処理の実行時間"
+      baseline: "N/A"
+
+    - name: "データ鮮度"
+      type: "technical"
+      target: "前日までのデータを使用して毎朝予測更新"
+      measurement_method: "予測に使用されたデータのタイムスタンプ"
+      baseline: "N/A"
+
+# 問題定義
+problem_statement:
+  current_situation: |
+    当社のSaaSプロダクトにおいて、月間の顧客離反率が15%（年間約180社）に達しており、
+    ビジネスの成長を阻害している。現在は顧客からのキャンセル連絡を受けてから対応する
+    受動的なアプローチのみで、事前の離反予兆を捉えることができていない。
+
+  problem: |
+    1. 離反の予兆を事前に検知できず、顧客が離反を決定してからの対応では手遅れ
+    2. どの顧客がハイリスクか分からず、リソースの効果的な配分ができない
+    3. 過去の離反ケースから学ぶ仕組みがなく、同じパターンの離反が繰り返される
+    4. リテンション施策の効果測定が定性的で、データドリブンな改善ができない
+
+  impact: |
+    - 年間約1,500万円の収益機会損失（離反顧客のLTV合計）
+    - 新規顧客獲得コストの無駄（獲得後すぐに離反する顧客が20%）
+    - カスタマーサクセスチームの非効率な稼働（全顧客に均等にリソース配分）
+    - ブランドイメージへの悪影響（離反顧客による低評価）
+
+  proposed_solution: |
+    機械学習による顧客離反予測モデルを開発し、以下を実現する：
+
+    1. 過去の顧客データから離反パターンを学習
+    2. 各顧客の離反リスクを定量的にスコアリング（0-100）
+    3. リスクレベルに応じた推奨アクションをレコメンド
+    4. カスタマーサクセスダッシュボードに統合し、日々の業務に組み込む
+    5. 実施した施策の効果を継続的に測定し、モデルとプロセスを改善
+
+  expected_benefits:
+    - "離反率を15%から10%以下に削減（33%改善）"
+    - "ハイリスク顧客への早期介入により、年間450万円の損失を回避"
+    - "カスタマーサクセスチームの生産性向上（優先順位付けの最適化）"
+    - "データドリブンな意思決定による継続的なプロセス改善"
+    - "顧客満足度の向上とNPSスコアの改善"
+
+# 制約条件
+constraints:
+  budget:
+    amount: "800万円"
+    currency: "JPY"
+    breakdown:
+      - item: "データサイエンティスト工数（4ヶ月）"
+        cost: "300万円"
+      - item: "MLエンジニア工数（3ヶ月）"
+        cost: "200万円"
+      - item: "AWSインフラコスト（初年度）"
+        cost: "120万円"
+      - item: "MLツール・ライセンス（MLflow, 監視ツール）"
+        cost: "80万円"
+      - item: "外部データソース購入"
+        cost: "50万円"
+      - item: "予備費"
+        cost: "50万円"
+
+  timeline:
+    start_date: "2026-01-15"
+    target_completion: "2026-04-30"
+    milestones:
+      - name: "Define & Data Preparation完了"
+        date: "2026-02-15"
+        deliverables:
+          - "データパイプライン構築"
+          - "探索的データ分析レポート"
+          - "特徴量エンジニアリング完了"
+
+      - name: "Model Development完了"
+        date: "2026-03-15"
+        deliverables:
+          - "ベースラインモデル（AUC 0.80以上）"
+          - "最適化モデル（AUC 0.85以上）"
+          - "モデル評価レポート"
+
+      - name: "Staging環境デプロイ"
+        date: "2026-03-31"
+        deliverables:
+          - "予測APIエンドポイント"
+          - "ダッシュボードプロトタイプ"
+          - "内部テスト完了"
+
+      - name: "Production環境デプロイ"
+        date: "2026-04-30"
+        deliverables:
+          - "本番環境稼働開始"
+          - "監視システム構築"
+          - "運用マニュアル"
+
+  regulatory:
+    - requirement: "個人情報保護法"
+      description: "顧客の個人情報を適切に管理・保護する"
+      compliance_actions:
+        - "個人情報の匿名化・仮名化処理"
+        - "アクセス制御とログ記録"
+        - "データ保持期間の設定と自動削除"
+
+    - requirement: "社内セキュリティポリシー"
+      description: "機密情報の外部流出防止"
+      compliance_actions:
+        - "データは社内AWS環境のみで処理"
+        - "本番データへのアクセス権限を最小化"
+        - "定期的なセキュリティレビュー"
+
+  technical:
+    - constraint: "既存システムとの統合"
+      description: "現行のCRMシステム（Salesforce）とダッシュボード（Tableau）への統合が必要"
+      workaround: "APIベースの疎結合な設計により、既存システムへの影響を最小化"
+
+    - constraint: "データ品質"
+      description: "一部の顧客データに欠損や不整合がある可能性"
+      workaround: "データクリーニングプロセスの構築と、欠損値処理戦略の策定"
+
+# リスクとその対策
+risks:
+  - id: "RISK001"
+    category: "data"
+    description: "学習データのサンプルサイズが不足（特に離反顧客の事例が少ない可能性）"
+    probability: "medium"
+    impact: "high"
+    risk_score: 6
+    mitigation_strategy: |
+      - 過去3年分のデータを使用（現在は1年分のみ想定）
+      - SMOTE等のオーバーサンプリング手法を適用
+      - 外部の類似業界データを参考にする
+    contingency_plan: "最低限のAUC 0.80を目標とし、段階的に精度向上"
+    owner: "佐藤花子"
+
+  - id: "RISK002"
+    category: "business"
+    description: "カスタマーサクセスチームが新しいワークフローに適応できない"
+    probability: "medium"
+    impact: "high"
+    risk_score: 6
+    mitigation_strategy: |
+      - 早期からCS部門を巻き込み、フィードバックを反映
+      - 使いやすいUIの設計
+      - 段階的なロールアウトとトレーニングの実施
+    contingency_plan: "パイロット期間を延長し、必要に応じてUI/UXを改善"
+    owner: "山田太郎"
+
+  - id: "RISK003"
+    category: "technical"
+    description: "モデルの予測精度が目標に届かない"
+    probability: "low"
+    impact: "high"
+    risk_score: 3
+    mitigation_strategy: |
+      - 複数のモデルアルゴリズムを試行（XGBoost, LightGBM, Neural Networks）
+      - 特徴量エンジニアリングに十分な時間を確保
+      - ドメインエキスパートとの密な連携
+    contingency_plan: "目標をAUC 0.80に引き下げ、継続的改善のロードマップを策定"
+    owner: "佐藤花子"
+
+  - id: "RISK004"
+    category: "technical"
+    description: "本番環境でのパフォーマンス問題（レイテンシ、スケーラビリティ）"
+    probability: "medium"
+    impact: "medium"
+    risk_score: 4
+    mitigation_strategy: |
+      - 早期からパフォーマンステストを実施
+      - 軽量化したモデルと完全版モデルの両方を準備
+      - キャッシング戦略の導入
+    contingency_plan: "バッチ処理の頻度を調整（リアルタイムから日次へ）"
+    owner: "鈴木一郎"
+
+  - id: "RISK005"
+    category: "regulatory"
+    description: "個人情報保護法違反のリスク"
+    probability: "low"
+    impact: "high"
+    risk_score: 3
+    mitigation_strategy: |
+      - 法務部門と連携し、事前レビューを実施
+      - 個人を特定できる情報は学習に使用しない
+      - データアクセスログの完全記録
+    contingency_plan: "問題が発覚した場合は即座にサービス停止し、対処"
+    owner: "山田太郎"
+
+# データ可用性の初期評価
+data_availability:
+  existing_data:
+    - source: "CRMシステム（Salesforce）"
+      description: "顧客基本情報、契約情報、コミュニケーション履歴"
+      volume: "約500社、3年分のデータ"
+      quality_assessment: "概ね良好。一部の古いデータに欠損あり"
+      accessibility: "immediate"
+
+    - source: "プロダクト利用ログ（AWS S3）"
+      description: "ログイン頻度、機能利用状況、アクティビティログ"
+      volume: "約5TB、2年分のデータ"
+      quality_assessment: "良好。リアルタイムで収集されている"
+      accessibility: "immediate"
+
+    - source: "サポートチケットシステム（Zendesk）"
+      description: "問い合わせ内容、対応履歴、満足度スコア"
+      volume: "約8,000件、3年分のデータ"
+      quality_assessment: "良好。ただし自由記述が多く構造化が必要"
+      accessibility: "immediate"
+
+    - source: "請求・決済システム"
+      description: "支払い履歴、滞納情報、プラン変更履歴"
+      volume: "全顧客、3年分のデータ"
+      quality_assessment: "非常に良好。会計監査にも使用"
+      accessibility: "immediate"
+
+  required_data:
+    - type: "NPSスコア"
+      description: "顧客満足度調査の結果"
+      source: "アンケートシステム"
+      availability: "一部のみ"
+      acquisition_plan: "過去1年分は利用可能。それ以前は再構築不可"
+
+    - type: "競合製品への移行情報"
+      description: "離反顧客がどの競合に移ったか"
+      source: "カスタマーサクセス手動記録"
+      availability: "not_available"
+      acquisition_plan: "今後は標準的にヒアリングして記録する運用に変更"
+
+# 倫理的考慮事項
+ethical_considerations:
+  fairness:
+    description: "顧客セグメント間で不公平な扱いが生じないようにする"
+    concerns:
+      - "特定の業種や企業規模に対してモデルが不利な予測をする可能性"
+      - "過去のバイアスがモデルに学習される可能性"
+    mitigation:
+      - "セグメント別にモデルパフォーマンスを評価"
+      - "公平性メトリクスを定期的にモニタリング"
+      - "人間によるレビューを組み合わせた意思決定"
+
+  privacy:
+    description: "顧客のプライバシーを保護する"
+    concerns:
+      - "個人を特定できる情報の不適切な使用"
+      - "センシティブな情報（財務状況など）の扱い"
+    compliance_requirements:
+      - "個人情報保護法の遵守"
+      - "社内セキュリティポリシーの遵守"
+      - "データアクセスの最小権限原則"
+
+  transparency:
+    explainability_required: true
+    explanation: |
+      カスタマーサクセスチームが予測結果を理解し、適切なアクションを取れるよう、
+      予測の根拠（どの特徴量が影響したか）を説明可能にする。
+      SHAP値やLIMEを使用した説明可能性の実装を計画。
+
+# 承認とサインオフ
+approvals:
+  - role: "Business Owner"
+    name: "山田太郎"
+    date: "2026-01-20"
+    status: "approved"
+    comments: "ビジネスケースは明確。予算とタイムラインも妥当"
+
+  - role: "CTO"
+    name: "伊藤次郎"
+    date: "2026-01-22"
+    status: "approved"
+    comments: "技術的に実現可能。セキュリティ要件も満たしている"
+
+  - role: "Legal"
+    name: "渡辺三郎"
+    date: "2026-01-23"
+    status: "approved"
+    comments: "個人情報保護の対応が適切。継続的なレビューを実施すること"
+
+# 次のフェーズへの移行条件
+transition_criteria:
+  - "すべてのステークホルダーから承認を得る（完了）"
+  - "成功指標が明確に定義されている（完了）"
+  - "データ可用性の初期評価が完了している（完了）"
+  - "予算とタイムラインが承認されている（完了）"
+  - "リスク評価と軽減策が文書化されている（完了）"
+
+# メモと追加情報
+notes: |
+  2026-01-15: 初版作成
+  2026-01-20: ステークホルダーレビュー実施、フィードバック反映
+  2026-01-23: 全承認者からの承認完了、Data Preparationフェーズへ移行
+
+# 関連ドキュメント
+related_documents:
+  - title: "顧客離反分析レポート（2025年度）"
+    url: "https://docs.example.com/churn-analysis-2025"
+    type: "research"
+
+  - title: "カスタマーサクセス戦略（2026年度）"
+    url: "https://docs.example.com/cs-strategy-2026"
+    type: "proposal"
+
+  - title: "データガバナンスポリシー"
+    url: "https://docs.example.com/data-governance"
+    type: "requirement"

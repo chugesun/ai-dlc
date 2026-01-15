@@ -1,0 +1,48 @@
+{
+  "name": "ai-dlc-spec-kit",
+  "version": "1.0.0",
+  "description": "AI Development Lifecycle (AI DLC) specification-driven development toolkit",
+  "main": "cli/index.js",
+  "bin": {
+    "ai-dlc": "./cli/index.js"
+  },
+  "scripts": {
+    "test": "jest",
+    "validate": "node cli/index.js validate",
+    "lint": "eslint cli/**/*.js"
+  },
+  "keywords": [
+    "ai",
+    "ml",
+    "machine-learning",
+    "mlops",
+    "ai-lifecycle",
+    "specification",
+    "development",
+    "aws",
+    "ai-dlc"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "fs-extra": "^11.2.0",
+    "inquirer": "^8.2.6",
+    "js-yaml": "^4.1.0",
+    "ora": "^5.4.1",
+    "table": "^6.8.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ai-dlc-spec-kit"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-dlc-spec-kit/schemas/define-schema.json",
+  "title": "AI DLC Define Phase Specification Schema",
+  "description": "Validation schema for the Define phase of AI Development Lifecycle",
+  "type": "object",
+  "required": [
+    "version",
+    "phase",
+    "project",
+    "use_cases",
+    "success_metrics",
+    "problem_statement"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Specification version"
+    },
+    "phase": {
+      "type": "string",
+      "const": "define"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "approved", "archived"]
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "description", "business_objective"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "business_objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string"
+        },
+        "stakeholders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["role", "name"],
+            "properties": {
+              "role": {"type": "string"},
+              "name": {"type": "string"},
+              "contact": {"type": "string"},
+              "responsibilities": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "use_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "priority"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^UC\\d{3}$"
+          },
+          "title": {"type": "string"},
+          "description": {"type": "string"},
+          "priority": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "actors": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "expected_outcomes": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "success_metrics": {
+      "type": "object",
+      "properties": {
+        "business_metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "target", "measurement_method"],
+            "properties": {
+              "name": {"type": "string"},
+              "type": {"type": "string", "const": "business"},
+              "target": {"type": "string"},
+              "measurement_method": {"type": "string"},
+              "baseline": {"type": "string"},
+              "target_date": {"type": "string"}
+            }
+          }
+        },
+        "technical_metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "target", "measurement_method"],
+            "properties": {
+              "name": {"type": "string"},
+              "type": {"type": "string", "const": "technical"},
+              "target": {"type": "string"},
+              "measurement_method": {"type": "string"},
+              "baseline": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "problem_statement": {
+      "type": "object",
+      "required": ["current_situation", "problem", "impact", "proposed_solution"],
+      "properties": {
+        "current_situation": {"type": "string"},
+        "problem": {"type": "string"},
+        "impact": {"type": "string"},
+        "proposed_solution": {"type": "string"},
+        "expected_benefits": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "object",
+          "properties": {
+            "amount": {"type": "string"},
+            "currency": {"type": "string"},
+            "breakdown": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "item": {"type": "string"},
+                  "cost": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "timeline": {
+          "type": "object",
+          "properties": {
+            "start_date": {"type": "string", "format": "date"},
+            "target_completion": {"type": "string", "format": "date"},
+            "milestones": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {"type": "string"},
+                  "date": {"type": "string"},
+                  "deliverables": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "description", "probability", "impact"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^RISK\\d{3}$"
+          },
+          "category": {
+            "type": "string",
+            "enum": ["data", "technical", "business", "regulatory", "resource"]
+          },
+          "description": {"type": "string"},
+          "probability": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "impact": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "risk_score": {"type": "number", "minimum": 1, "maximum": 9},
+          "mitigation_strategy": {"type": "string"},
+          "contingency_plan": {"type": "string"},
+          "owner": {"type": "string"}
+        }
+      }
+    }
+  }
+}

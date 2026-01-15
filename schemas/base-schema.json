@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-dlc-spec-kit/schemas/base-schema.json",
+  "title": "AI DLC Base Specification Schema",
+  "description": "Common schema definitions for all AI DLC phases",
+  "definitions": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Specification version in format X.Y"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "define",
+        "data-preparation",
+        "model-development",
+        "deployment",
+        "monitor-optimize"
+      ],
+      "description": "AI DLC phase identifier"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the specification"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "issue": {
+      "type": "object",
+      "required": ["id", "description", "severity", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ISSUE\\d{3}$"
+        },
+        "description": {"type": "string"},
+        "severity": {"$ref": "#/definitions/severity"},
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_progress", "resolved", "closed"]
+        },
+        "assigned_to": {"type": "string"},
+        "resolution": {"type": "string"}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "description": "References to other phase specifications",
+      "properties": {
+        "define_spec": {"type": "string"},
+        "data_preparation_spec": {"type": "string"},
+        "model_development_spec": {"type": "string"},
+        "deployment_spec": {"type": "string"}
+      }
+    },
+    "transition_criteria": {
+      "type": "array",
+      "description": "Criteria that must be met to transition to the next phase",
+      "items": {"type": "string"},
+      "minItems": 1
+    }
+  }
+}
